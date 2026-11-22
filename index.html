@@ -159,7 +159,7 @@ canvas#network {
     background: var(--red);
     box-shadow: 0 0 15px var(--red);
 
-    animation: loading 1.4s ease forwards;
+    animation: loading 6s ease forwards;
 }
 
 .loader-text {
@@ -959,7 +959,7 @@ function hideLoader() {
 }
 
 window.addEventListener("load", () => {
-    setTimeout(hideLoader, 1400);
+    setTimeout(hideLoader, 6000);
 });
 
 /* Fallback for slow-loading resources */
@@ -967,7 +967,7 @@ setTimeout(() => {
     if (document.getElementById("loader")) {
         hideLoader();
     }
-}, 5000);
+}, 7000);
 
 
 /* =========================================
