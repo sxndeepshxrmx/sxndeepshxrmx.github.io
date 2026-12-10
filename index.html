@@ -105,82 +105,457 @@ canvas#network {
    03. LOADER
 ========================================= */
 
+
+   
+/* =========================================
+   03. HACKER TERMINAL LOADER
+========================================= */
+
 #loader {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 99999;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    background: #050505;
+    padding: 20px;
+    overflow: hidden;
 
-    transition:
-        opacity .8s ease,
-        visibility .8s ease;
+    background:
+        radial-gradient(circle at center,
+        rgba(100,0,0,.18),
+        transparent 60%),
+        #030303;
+
+    transition: opacity .9s ease, visibility .9s ease;
 }
 
 #loader.hide {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
-.loader-kanji {
-    font-family: var(--tech);
-    font-size: clamp(1.3rem,5vw,3rem);
-    color: var(--red);
+/* SCANLINES */
 
-    text-align: center;
+.hacker-scanline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 
-    text-shadow:
-        0 0 15px var(--red),
-        0 0 40px rgba(255,0,0,.5);
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255,0,0,.045) 4px
+    );
 
-    animation: loaderGlow 1.5s infinite alternate;
+    animation: scanMove 7s linear infinite;
 }
 
-.loader-line {
-    width: 160px;
-    height: 2px;
-    margin-top: 25px;
+@keyframes scanMove {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100px); }
+}
 
-    background: #222;
+/* BACKGROUND FLICKER */
+
+.hacker-glitch-bg {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: rgba(255,0,0,.025);
+
+    animation: hackerFlicker .12s infinite;
+}
+
+@keyframes hackerFlicker {
+    0%, 100% { opacity: .2; }
+    50% { opacity: .7; }
+}
+
+/* TERMINAL BOX */
+
+.terminal-box {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 480px;
+
+    background: rgba(10,5,5,.94);
+
+    border: 1px solid rgba(255,30,30,.65);
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 15px rgba(255,0,0,.25),
+        0 0 50px rgba(255,0,0,.12),
+        inset 0 0 30px rgba(255,0,0,.04);
+
     overflow: hidden;
+
+    animation: terminalEnter .8s ease;
 }
 
-.loader-line::after {
-    content: "";
-    display: block;
-    height: 100%;
-    width: 0;
-
-    background: var(--red);
-    box-shadow: 0 0 15px var(--red);
-
-    animation: loading 6s ease forwards;
-}
-
-.loader-text {
-    margin-top: 15px;
-    color: #777;
-    font-size: 10px;
-    letter-spacing: 5px;
-}
-
-@keyframes loading {
-    to { width: 100%; }
-}
-
-@keyframes loaderGlow {
-    from { opacity: .5; }
+@keyframes terminalEnter {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
     to {
         opacity: 1;
-        text-shadow: 0 0 25px red, 0 0 60px darkred;
+        transform: scale(1);
     }
 }
 
+/* TERMINAL HEADER */
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 13px 15px;
+
+    background: rgba(255,0,0,.08);
+    border-bottom: 1px solid rgba(255,0,0,.3);
+}
+
+.terminal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.terminal-dot.red { background: #ff2525; }
+.terminal-dot.yellow { background: #ffbd44; }
+.terminal-dot.green { background: #39df75; }
+
+.terminal-title {
+    margin-left: 8px;
+
+    font-size: 9px;
+    color: #ff7777;
+
+    letter-spacing: 2px;
+}
+
+/* TERMINAL CONTENT */
+
+.terminal-content {
+    padding: 28px 22px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.hacker-title {
+    color: #ff3333;
+
+    font-size: clamp(16px,4vw,22px);
+    font-weight: 800;
+
+    letter-spacing: 3px;
+    line-height: 1.7;
+
+    text-shadow: 0 0 15px red;
+
+    animation: textFlicker 2s infinite;
+}
+
+@keyframes textFlicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: .3; }
+    94% { opacity: 1; }
+    96% { opacity: .5; }
+}
+
+.terminal-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        red,
+        transparent
+    );
+
+    margin: 20px 0;
+}
+
+.terminal-status {
+    color: #ff4545;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.status-indicator {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    background: red;
+
+    box-shadow: 0 0 12px red;
+
+    animation: indicatorBlink .6s infinite;
+}
+
+@keyframes indicatorBlink {
+    50% { opacity: .2; }
+}
+
+.terminal-message {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    margin: 13px 0;
+}
+
+/* SYNC SYSTEM */
+
+.sync-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #ff5555;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+#syncCounter {
+    color: white;
+    font-size: 10px;
+}
+
+.sync-bar {
+    width: 100%;
+    height: 5px;
+
+    background: #251010;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.sync-progress {
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(90deg,#8b0000,#ff2525);
+
+    box-shadow: 0 0 15px red;
+
+    transition: width .3s ease;
+}
+
+.sync-grid {
+    display: grid;
+    grid-template-columns: repeat(10,1fr);
+    gap: 5px;
+
+    margin-top: 13px;
+}
+
+.sync-grid span {
+    padding: 7px 2px;
+
+    text-align: center;
+
+    font-size: 9px;
+    color: #555;
+
+    background: rgba(255,255,255,.035);
+    border: 1px solid #292020;
+
+    transition: .3s ease;
+}
+
+.sync-grid span.active {
+    color: white;
+
+    background: rgba(255,0,0,.2);
+    border-color: red;
+
+    box-shadow: 0 0 10px rgba(255,0,0,.4);
+}
+
+.terminal-log {
+    margin-top: 23px;
+
+    color: #ff5555;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    min-height: 14px;
+
+    animation: logBlink 1s infinite;
+}
+
+@keyframes logBlink {
+    50% { opacity: .4; }
+}
+
+/* FINAL REVENGE SCREEN */
+
+.revenge-screen {
+    position: absolute;
+    z-index: 3;
+
+    width: 100%;
+    padding: 20px;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    text-align: center;
+}
+
+.revenge-screen.show {
+    display: flex;
+    animation: revengeEnter 1.2s ease forwards;
+}
+
+@keyframes revengeEnter {
+    from {
+        opacity: 0;
+        transform: scale(1.15);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.revenge-screen .loader-kanji {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(19px,5vw,35px);
+    font-weight: 800;
+
+    color: #ff2929;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 30px red,
+        0 0 70px darkred;
+
+    animation: revengeFlicker 1.5s infinite;
+}
+
+@keyframes revengeFlicker {
+    0%,100% { opacity: 1; }
+    50% { opacity: .7; }
+}
+
+.revenge-subtitle {
+    color: #888;
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.revenge-line {
+    width: 80%;
+    max-width: 300px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        red,
+        transparent
+    );
+
+    box-shadow: 0 0 15px red;
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+    .terminal-content {
+        padding: 24px 16px;
+    }
+
+    .terminal-title {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .sync-grid {
+        gap: 3px;
+    }
+
+    .sync-grid span {
+        font-size: 8px;
+        padding: 7px 1px;
+    }
+   }
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
 /* =========================================
    04. MAIN LAYOUT
 ========================================= */
@@ -762,17 +1137,115 @@ button:focus-visible {
 <div class="noise"></div>
 
 <!-- LOADER -->
+
+
+
+   
+<!-- HACKER BOOT LOADER -->
 <div id="loader">
-    <div class="loader-kanji">
-        𝐈ɴ 𝐒ᴇχ𝐑ᴄʜ 𝐎ꜰ 𝐑ᴇ𝐕ᴇɴ𝐆ᴇ
+
+    <div class="hacker-scanline"></div>
+    <div class="hacker-glitch-bg"></div>
+
+    <div class="terminal-box">
+
+        <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">SYSTEM TERMINAL // ROOT ACCESS</span>
+        </div>
+
+        <div class="terminal-content">
+
+            <div class="hacker-title">
+                CAPTURE NETWORK<br>
+                PROTOCOLS
+            </div>
+
+            <div class="terminal-divider"></div>
+
+            <div class="terminal-status" id="bootStatus">
+                <span class="status-indicator"></span>
+                PROGRAM ACTIVATED
+            </div>
+
+            <div class="terminal-message" id="bootMessage">
+                SCANNING GLOBAL RESOURCES
+            </div>
+
+            <div class="terminal-message">
+                INITIALIZING PROGRAM
+            </div>
+
+            <div class="sync-heading">
+                SYSTEM SYNCHRONIZATION
+                <span id="syncCounter">SYNC 0/10</span>
+            </div>
+
+            <div class="sync-bar">
+                <div class="sync-progress" id="syncProgress"></div>
+            </div>
+
+            <div class="sync-grid" id="syncGrid">
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
+                <span>04</span>
+                <span>05</span>
+                <span>06</span>
+                <span>07</span>
+                <span>08</span>
+                <span>09</span>
+                <span>10</span>
+            </div>
+
+            <div class="terminal-log" id="terminalLog">
+                > Establishing secure connection...
+            </div>
+
+        </div>
     </div>
 
-    <div class="loader-line"></div>
-
-    <div class="loader-text">
-        INITIALIZING EXPERIENCE
+    <!-- FINAL TITLE -->
+    <div class="revenge-screen" id="revengeScreen">
+        <div class="revenge-line"></div>
+        <div class="loader-kanji">
+            𝐈ɴ 𝐒ᴇχ𝐑ᴄʜ 𝐎ꜰ 𝐑ᴇ𝐕ᴇɴ𝐆ᴇ
+        </div>
+        <div class="revenge-subtitle">
+            SYSTEM INITIALIZATION COMPLETE
+        </div>
+        <div class="revenge-line"></div>
     </div>
+
 </div>
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+
+
+   
 
 <!-- MAIN CONTENT -->
 <main class="main">
@@ -948,26 +1421,131 @@ button:focus-visible {
    01. LOADER SYSTEM
 ========================================= */
 
+
+
+
+/* =========================================
+   01. HACKER BOOT SEQUENCE
+========================================= */
+
 const loader = document.getElementById("loader");
 
-function hideLoader() {
+const bootStatus = document.getElementById("bootStatus");
+const bootMessage = document.getElementById("bootMessage");
+
+const syncCounter = document.getElementById("syncCounter");
+const syncProgress = document.getElementById("syncProgress");
+
+const syncItems = document.querySelectorAll("#syncGrid span");
+const terminalLog = document.getElementById("terminalLog");
+
+const revengeScreen = document.getElementById("revengeScreen");
+
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+async function startBootSequence() {
+
+    // Initial system activation
+    terminalLog.textContent =
+        "> Establishing secure connection...";
+
+    await sleep(1000);
+
+    terminalLog.textContent =
+        "> Network protocols captured.";
+
+    await sleep(800);
+
+    // Scanning
+    bootMessage.textContent =
+        "SCANNING GLOBAL RESOURCES";
+
+    terminalLog.textContent =
+        "> Scanning global resources...";
+
+    await sleep(700);
+
+    bootStatus.innerHTML =
+        '<span class="status-indicator"></span> PROGRAM ACTIVATED';
+
+    // Synchronization 0/10 to 10/10
+    for (let i = 1; i <= 10; i++) {
+
+        await sleep(300);
+
+        syncCounter.textContent = `SYNC ${i}/10`;
+
+        syncProgress.style.width = `${i * 10}%`;
+
+        syncItems[i - 1].classList.add("active");
+
+        terminalLog.textContent =
+            `> Synchronizing system modules... ${i}/10`;
+
+    }
+
+    await sleep(600);
+
+    // Final initialization
+    bootStatus.innerHTML =
+        '<span class="status-indicator"></span> PROGRAM ACTIVATED';
+
+    bootMessage.textContent =
+        "SCANNING NOW";
+
+    terminalLog.textContent =
+        "> Initializing program...";
+
+    await sleep(1200);
+
+    // Hide terminal
+    document.querySelector(".terminal-box").style.display = "none";
+
+    // Show existing Revenge title
+    revengeScreen.classList.add("show");
+
+    await sleep(2200);
+
+    // Finish loader
     loader.classList.add("hide");
 
-    setTimeout(() => {
-        loader.remove();
-    }, 900);
+    await sleep(900);
+
+    loader.remove();
 }
 
+// Start after page resources load
 window.addEventListener("load", () => {
-    setTimeout(hideLoader, 6000);
-});
+    startBootSequence();
+}, { once: true });
+   
+   
 
-/* Fallback for slow-loading resources */
-setTimeout(() => {
-    if (document.getElementById("loader")) {
-        hideLoader();
-    }
-}, 7000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
 
 
 /* =========================================
