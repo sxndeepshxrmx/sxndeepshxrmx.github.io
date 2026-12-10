@@ -1485,7 +1485,7 @@ async function startBootSequence() {
 
     }
 
-    await sleep(10000);
+    await sleep(600);
 
     // Final initialization
     bootStatus.innerHTML =
@@ -1505,7 +1505,7 @@ async function startBootSequence() {
     // Show existing Revenge title
     revengeScreen.classList.add("show");
 
-    await sleep(2200);
+    await sleep(10000);
 
     // Finish loader
     loader.classList.add("hide");
